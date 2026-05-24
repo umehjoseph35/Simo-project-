@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --animate-scale: scale 0.3s ease-out;
+  --animate-scaleIn: scaleIn 0.3s ease-out;
+  --font-Fjalla: 'Fjalla One';
+  --animate-vibrateTilt: vibrateTilt 0.25s ease-in-out;
+
+  @keyframes scale {
+    0% {
+      transform: scale(0);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes scaleIn {
+    0% {
+      transform: scale(1);
+    }
+    100% {
+      transform: scale(0);
+    }
+  }
+}
+
+@keyframes vibrateTilt {
+  0% {
+    transform: translateX(0) rotate(0deg);
+  }
+  20% {
+    transform: translateX(-6px) rotate(-2deg);
+  }
+  40% {
+    transform: translateX(6px) rotate(2deg);
+  }
+  60% {
+    transform: translateX(-6px) rotate(-2deg);
+  }
+  80% {
+    transform: translateX(6px) rotate(2deg);
+  }
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+}
+
+
+.firstLine {
+  width: 100%;
+  transform-origin: left;
+  transform: scaleX(0.35);
+  animation: stretchOne 0.70s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes stretchOne {
+  35% {
+    transform: scaleX(0.35);
+  }
+
+  100% {
+    transform: scaleX(0.75);
+  }
+}
+
+.secondLine {
+  width: 100%;
+  transform-origin: left;
+  transform: scaleX(0.75);
+  animation: stretchTwo 0.70s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes stretchTwo {
+  75% {
+    transform: scaleX(0.75);
+  }
+
+  100% {
+    transform: scaleX(1);
+  }
+}
